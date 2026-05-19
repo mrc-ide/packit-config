@@ -59,10 +59,10 @@ instances:
 
       default_roles: "ADMIN"
       cors_allowed_origins: "https://kipling.packit-private.dide.ic.ac.uk/"
-  ebola-bundibugyo-2026:
+  ebola-bvd-2026:
     volumes:
-      outpack: packit-outpack-ebola-bundibugyo-2026
-      packit_db: packit-db-ebola-bundibugyo-2026
+      outpack: packit-outpack-ebola-bvd-2026
+      packit_db: packit-db-ebola-bvd-2026
 
     outpack:
       server:
@@ -70,7 +70,7 @@ instances:
         tag: main
 
     packit:
-      base_url: https://ebola-bundibugyo-2026.packit-private.dide.ic.ac.uk/
+      base_url: https://ebola-bvd-2026.packit-private.dide.ic.ac.uk/
       api:
         name: packit-api
         tag: main
@@ -93,13 +93,13 @@ instances:
           secret: VAULT:secret/packit/oauth/private:clientSecret
         oauth2:
           redirect:
-            packit_api_root: "https://ebola-bundibugyo-2026.packit-private.dide.ic.ac.uk/api"
-            url: "https://ebola-bundibugyo-2026.packit-private.dide.ic.ac.uk/redirect"
+            packit_api_root: "https://ebola-bvd-2026.packit-private.dide.ic.ac.uk/api"
+            url: "https://ebola-bvd-2026.packit-private.dide.ic.ac.uk/redirect"
         jwt:
           secret: VAULT:secret/packit/jwtsecret/private:value
 
       default_roles: "ADMIN"
-      cors_allowed_origins: "https://ebola-bundibugyo-2026.packit-private.dide.ic.ac.uk/"
+      cors_allowed_origins: "https://ebola-bvd-2026.packit-private.dide.ic.ac.uk/"
 proxy:
   enabled: true
   hostname: packit-private.dide.ic.ac.uk
