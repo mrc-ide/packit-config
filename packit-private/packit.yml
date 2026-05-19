@@ -59,7 +59,47 @@ instances:
 
       default_roles: "ADMIN"
       cors_allowed_origins: "https://kipling.packit-private.dide.ic.ac.uk/"
+  ebola-bvd-2026:
+    volumes:
+      outpack: packit-outpack-ebola-bvd-2026
+      packit_db: packit-db-ebola-bvd-2026
 
+    outpack:
+      server:
+        name: outpack_server
+        tag: main
+
+    packit:
+      base_url: https://ebola-bvd-2026.packit-private.dide.ic.ac.uk/
+      api:
+        name: packit-api
+        tag: main
+      app:
+        name: packit
+        tag: main
+      db:
+        name: packit-db
+        tag: main
+        user: packituser
+        password: changeme
+      auth:
+        enabled: true
+        auth_method: github
+        expiry_days: 7
+        github_api_org: mrc-ide
+        github_api_team: ebola-bundibugyo-2026
+        github_client:
+          id: VAULT:secret/packit/oauth/private:clientId
+          secret: VAULT:secret/packit/oauth/private:clientSecret
+        oauth2:
+          redirect:
+            packit_api_root: "https://ebola-bvd-2026.packit-private.dide.ic.ac.uk/api"
+            url: "https://ebola-bvd-2026.packit-private.dide.ic.ac.uk/redirect"
+        jwt:
+          secret: VAULT:secret/packit/jwtsecret/private:value
+
+      default_roles: "ADMIN"
+      cors_allowed_origins: "https://ebola-bvd-2026.packit-private.dide.ic.ac.uk/"
 proxy:
   enabled: true
   hostname: packit-private.dide.ic.ac.uk
