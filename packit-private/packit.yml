@@ -87,7 +87,7 @@ instances:
         auth_method: github
         expiry_days: 7
         github_api_org: mrc-ide
-        github_api_team: ebola-bundibugyo
+        github_api_team: ebola-bundibugyo-2026
         github_client:
           id: VAULT:secret/packit/oauth/private:clientId
           secret: VAULT:secret/packit/oauth/private:clientSecret
