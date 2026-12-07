@@ -64,11 +64,11 @@ instances:
       runner:
         git:
           url: https://github.com/reside-ic/packit-infra-test-repo.git
-  malariaverse-sitefiles:
+  malariaverse:
     volumes:
-      outpack: packit-outpack-malariaverse-sitefiles
-      packit_db: packit-db-malariaverse-sitefiles
-      packit_db_backup: packit-db-backup-malariaverse-sitefiles
+      outpack: packit-outpack-malariaverse
+      packit_db: packit-db-malariaverse
+      packit_db_backup: packit-db-backup-malariaverse
 
     outpack:
       server:
@@ -76,7 +76,7 @@ instances:
         tag: main
 
     packit:
-      base_url: https://malariaverse-sitefiles.packit-dev.dide.ic.ac.uk/
+      base_url: https://malariaverse.packit-dev.dide.ic.ac.uk/
       api:
         name: packit-api
         tag: main
@@ -99,13 +99,13 @@ instances:
           secret: VAULT:secret/packit/oauth/dev:clientSecret
         oauth2:
           redirect:
-            packit_api_root: "https://malariaverse-sitefiles.packit-dev.dide.ic.ac.uk/api"
-            url: "https://malariaverse-sitefiles.packit-dev.dide.ic.ac.uk/redirect"
+            packit_api_root: "https://malariaverse.packit-dev.dide.ic.ac.uk/api"
+            url: "https://malariaverse.packit-dev.dide.ic.ac.uk/redirect"
         jwt:
           secret: VAULT:secret/packit/jwtsecret/dev:value
 
       default_roles: "USER"
-      cors_allowed_origins: "https://malariaverse-sitefiles.packit-dev.dide.ic.ac.uk/"
+      cors_allowed_origins: "https://malariaverse.packit-dev.dide.ic.ac.uk/"
 
 
 orderly-runner:
