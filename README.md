@@ -1,4 +1,16 @@
-# Migration steps
+## Adding a packit instance
+
+1. Add config to the `packit.yml` file in the appropriate config folder: packit (production), packit-dev or packit-private.
+1. Ssh into the appropriate server
+1. cd into packit-config and git pull the config changes
+1. `packit stop` then `packit start` to redeploy
+1. Add the subdomain to HDB (ask Wes how!)
+1. You'll probably need to bootstrap an Admin user, e.g. by using the [promote-user](https://github.com/mrc-ide/packit/blob/main/db/bin/promote-user) or [create-preauth-user](https://github.com/mrc-ide/packit/blob/main/db/bin/create-preauth-user) script (you'll need to docker exec into the appropriate packit db container).
+
+
+## Migration steps
+
+These instructions are now historical!
 
 1. Visit https://packit-dev.dide.ic.ac.uk/ and take not of all the instances you want to migrate.
 1. Check the group and permission structure of each instance. We don't migrate those so they will need to be recreated.
